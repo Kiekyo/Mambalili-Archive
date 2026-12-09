@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A demonstration frontend for a community-informed Agusan Manobo cultural heritage preservation prototype.">
+  <title>Mambalili Heritage Archive | Demonstration Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-note">DEMONSTRATION PROTOTYPE · SAMPLE CONTENT ONLY · NOT AN OFFICIAL COMMUNITY ARCHIVE</div>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">
+        <span class="brand-mark">✦</span>
+        <span><span class="brand-name">Mambalili Heritage</span><br><span class="brand-sub">Community-led archive concept</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#archive">Explore Archive</a>
+        <a href="#governance">Our Approach</a>
+        <a href="#review">Review Workflow</a>
+      </div>
+      <div class="nav-actions">
+        <select class="role-select" id="roleSelect" aria-label="Demonstration role">
+          <option value="visitor">View: Visitor</option>
+          <option value="community">View: Community member</option>
+          <option value="validator">View: Community validator</option>
+          <option value="admin">View: Administrator</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div>
+          <div class="eyebrow">Agusan Manobo · Mambalili, Bunawan</div>
+          <h1>Keeping heritage connected across generations.</h1>
+          <p>A proposed digital space for organizing and presenting selected traditional-practice categories through community guidance, clear access labels, and a review-before-display approach.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-gold" href="#archive">Explore sample archive <span>→</span></a>
+            <a class="btn btn-outline" href="#governance">Learn about the approach</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="A peaceful tropical river and forest landscape at sunrise">
+          <img src="assets/bae-Budey-1-1024x683.jpg" alt="Tropical river flowing through a lush green forest at sunrise">
+          <div class="hero-art-label">Knowledge · Community · Continuity</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="notice"><strong>Important:</strong> This is a school-project interface demonstration. It uses fictional sample descriptions only. No actual cultural, sacred, restricted, or personally identifying information is included. The community has authority over what may be documented or shared.</div>
+      <div class="stats" aria-label="Prototype overview">
+        <div class="stat"><strong>05</strong><span>Practice categories for consultation</span></div>
+        <div class="stat"><strong>04</strong><span>Proposed content access classifications</span></div>
+        <div class="stat"><strong>01</strong><span>Demonstration review workflow</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Browse by topic</div>
+            <h2>Heritage categories</h2>
+            <p class="section-intro">These five broad categories are proposed topics for authorized consultation. Their inclusion does not mean that every practice may be recorded or published.</p>
+          </div>
+        </div>
+        <div class="category-grid">
+          <button class="category" data-category="Rituals and Ceremonies"><span class="category-icon">◈</span><strong>Rituals & Ceremonies</strong><small>Community events and ceremonial practices</small></button>
+          <button class="category" data-category="Rites of Passage"><span class="category-icon">⌁</span><strong>Rites of Passage</strong><small>Life-stage traditions and milestones</small></button>
+          <button class="category" data-category="Traditional Healing"><span class="category-icon">✿</span><strong>Traditional Healing</strong><small>Knowledge related to care and well-being</small></button>
+          <button class="category" data-category="Livelihood Practices"><span class="category-icon">⌂</span><strong>Livelihood Practices</strong><small>Skills connected to daily work and resources</small></button>
+          <button class="category" data-category="Customary Laws"><span class="category-icon">⚖</span><strong>Customary Laws</strong><small>Community norms and decision-making</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section archive-section" id="archive">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Digital collection preview</div>
+            <h2>Explore the sample archive</h2>
+            <p class="section-intro">Search and filter fictional demonstration entries. Access labels illustrate a proposed interface and do not provide real technical access control.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap"><span class="search-icon">⌕</span><input type="search" id="searchInput" placeholder="Search sample entries..." aria-label="Search sample entries"></div>
+          <select class="filter-select" id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All categories</option>
+            <option>Rituals and Ceremonies</option><option>Rites of Passage</option><option>Traditional Healing</option><option>Livelihood Practices</option><option>Customary Laws</option>
+          </select>
+          <select class="filter-select" id="accessFilter" aria-label="Filter by access level">
+            <option value="all">All access labels</option><option value="Public">Public</option><option value="Community-only">Community-only</option><option value="Restricted">Restricted</option>
+          </select>
+        </div>
+        <div class="cards" id="recordGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="governance">
+      <div class="container governance">
+        <div>
+          <div class="section-kicker">A community-informed approach</div>
+          <h2>Respect comes before access.</h2>
+          <p class="section-intro">The proposed archive places community decisions at the center of content classification and review. Digital documentation should support cultural continuity, not replace cultural practice or community authority.</p>
+          <ul class="workflow">
+            <li><span class="step">1</span><div><strong>Consult and listen</strong><span>Gather interface requirements only after permissions and consent procedures are clarified.</span></div></li>
+            <li><span class="step">2</span><div><strong>Classify with guidance</strong><span>Use community-recommended labels: public, community-only, restricted, or excluded.</span></div></li>
+            <li><span class="step">3</span><div><strong>Review before display</strong><span>Represent a review step before any approved content is shown in the proposed archive.</span></div></li>
+            <li><span class="step">4</span><div><strong>Revise when asked</strong><span>Show that content may need correction, restriction, or removal based on community direction.</span></div></li>
+          </ul>
+        </div>
+        <div class="governance-panel">
+          <div class="eyebrow">Guiding principles</div>
+          <h3>CARE principles for Indigenous data governance</h3>
+          <p>The interface concept is informed by the CARE principles. These guide the design but are not technical controls implemented by this standalone page.</p>
+          <div class="principles">
+            <div class="principle"><strong>Collective Benefit</strong><span>Support community priorities and benefit.</span></div>
+            <div class="principle"><strong>Authority to Control</strong><span>Respect community authority over its knowledge.</span></div>
+            <div class="principle"><strong>Responsibility</strong><span>Act with care and accountability.</span></div>
+            <div class="principle"><strong>Ethics</strong><span>Follow consent, respect, and appropriate use.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section review-section" id="review">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Prototype interaction</div>
+            <h2>Content review workflow</h2>
+            <p class="section-intro">A simple demonstration of how a proposed entry could be submitted for review. This does not send data to a server or create a permanent record.</p>
+          </div>
+        </div>
+        <div class="review-box">
+          <div>
+            <h3>Before something is displayed</h3>
+            <p>In a future operational system, authorized community representatives would define the appropriate review process and decide whether an item can be shared, limited, revised, or excluded.</p>
+            <div class="notice" style="margin-top:18px"><strong>Prototype limitation:</strong> This page has no backend, database, secure authentication, or server-side authorization. Role switching and review statuses are simulated for interface demonstration only.</div>
+            <div class="review-list" id="reviewList">
+              <div class="review-item"><strong>Sample entry A</strong><small>Demonstration item · Pending review</small></div>
+            </div>
+          </div>
+          <form class="review-form" id="reviewForm">
+            <label for="entryTitle"><strong>Sample entry title</strong></label>
+            <input id="entryTitle" type="text" placeholder="Enter a fictional sample title" required>
+            <label for="entryCategory"><strong>Proposed category</strong></label>
+            <select id="entryCategory" required>
+              <option value="">Choose a category</option>
+              <option>Rituals and Ceremonies</option><option>Rites of Passage</option><option>Traditional Healing</option><option>Livelihood Practices</option><option>Customary Laws</option>
+            </select>
+            <label for="entryAccess"><strong>Suggested access label</strong></label>
+            <select id="entryAccess" required>
+              <option value="">Choose an access label</option><option>Public</option><option>Community-only</option><option>Restricted</option><option>Excluded</option>
+            </select>
+            <label for="entryNote"><strong>Review note</strong></label>
+            <textarea id="entryNote" placeholder="Use fictional text only. Do not enter actual cultural or sensitive information."></textarea>
+            <button class="btn btn-gold" type="submit">Submit sample for review →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <section id="team" style="padding-top:0"><div class="wrap">
+<h2>Research team</h2>
+<p>BS Information Technology, College of Computing and Information Sciences, Agusan del Sur State University. Submitted to Airlyn Arbuliente, GE10 Instructor, December 2026.</p>
+<ul class="team"><li>Kevin Bagante</li><li>Christyl Butaya</li><li>Alexander Espinocilla</li><li>Charmelle Gaspar</li><li>Yvan Jeric Gasulas</li><li>Meryll Gomez</li><li>Axcelle Lumantao</li><li>Jessie Lumen</li><li>Ivy Obra</li><li>Jake Pamotongan</li><li>Gwyneth Puspus</li><li>Anna Leah Real</li><li>Ilen Vicente</li><li>Jasmen Villarga</li><li>John Lerry Villocido</li><li>Jarl Ytoc</li></ul>
+</div></section>
+
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Mambalili Heritage Archive</strong><br><small>A proposed frontend prototype for academic demonstration.</small></div>
+      <small>Community authority · Consent · Cultural respect</small>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="section-kicker" id="modalCategory"></div><h3 id="modalTitle"></h3></div><button class="close" id="closeModal" aria-label="Close dialog">×</button></div>
+      <p id="modalDescription"></p>
+      <div class="modal-note" id="modalAccess"></div>
+      <p style="font-size:.8rem;margin-bottom:0">This is fictional demonstration content, not an actual Agusan Manobo cultural record.</p>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    // All records below are fictional placeholders for interface testing.
+    const records = [
+      { id: 1, title: "Community Gathering", category: "Rituals and Ceremonies", access: "Public", symbol: "◈", description: "A fictional placeholder showing how an approved public community event could be introduced with a short description and an optional media section." },
+      { id: 2, title: "Life Milestone Overview", category: "Rites of Passage", access: "Community-only", symbol: "⌁", description: "A generic sample card illustrating how a community-approved overview might be organized. No actual ceremony or customary detail is described." },
+      { id: 3, title: "Knowledge and Well-being", category: "Traditional Healing", access: "Restricted", symbol: "✿", description: "A fictional label-only example. No medicinal instructions, plant names, healing methods, or restricted knowledge are included." },
+      { id: 4, title: "Everyday Skills", category: "Livelihood Practices", access: "Public", symbol: "⌂", description: "A generic placeholder for a community-approved description of a livelihood skill, should the community decide that it is appropriate to share." },
+      { id: 5, title: "Community Guidelines", category: "Customary Laws", access: "Community-only", symbol: "⚖", description: "A fictional demonstration entry showing where a high-level, community-approved explanation of customary norms might appear." },
+      { id: 6, title: "Ceremony Record Placeholder", category: "Rituals and Ceremonies", access: "Restricted", symbol: "◌", description: "A placeholder used to demonstrate a restricted access label. It contains no ceremonial details and should not be interpreted as an actual record." }
+    ];
+
+    const grid = document.getElementById("recordGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const accessFilter = document.getElementById("accessFilter");
+    const roleSelect = document.getElementById("roleSelect");
+    const modal = document.getElementById("detailModal");
+
+    function accessClass(access) {
+      return access === "Community-only" ? "community" : access.toLowerCase();
+    }
+    function visibleRecords() {
+      const term = searchInput.value.trim().toLowerCase();
+      const category = categoryFilter.value;
+      const access = accessFilter.value;
+      return records.filter(record => {
+        const matchesText = (record.title + " " + record.category + " " + record.description).toLowerCase().includes(term);
+        return matchesText && (category === "all" || record.category === category) && (access === "all" || record.access === access);
+      });
+    }
+    function renderRecords() {
+      const items = visibleRecords();
+      if (!items.length) {
+        grid.innerHTML = '<div class="empty"><strong>No sample entries found.</strong><br>Try another keyword or filter.</div>';
+        return;
+      }
+      grid.innerHTML = items.map(record => `
+        <article class="record-card">
+          <div class="record-top"><span class="record-symbol">${record.symbol}</span><span class="tag ${accessClass(record.access)}">${record.access}</span></div>
+          <div class="record-body">
+            <div class="record-category">${record.category}</div>
+            <h3>${record.title}</h3>
+            <p>${record.description}</p>
+            <div class="record-meta"><span>Sample record · ${String(record.id).padStart(2, "0")}</span><button class="text-btn" data-open="${record.id}">View details →</button></div>
+          </div>
+        </article>`).join("");
+      grid.querySelectorAll("[data-open]").forEach(button => button.addEventListener("click", () => openRecord(Number(button.dataset.open))));
+    }
+    function openRecord(id) {
+      const record = records.find(item => item.id === id);
+      if (!record) return;
+      document.getElementById("modalCategory").textContent = record.category;
+      document.getElementById("modalTitle").textContent = record.title;
+      document.getElementById("modalDescription").textContent = record.description;
+      document.getElementById("modalAccess").textContent = "Demonstration access label: " + record.access + ". This label is illustrative only and is not enforced by technical permissions.";
+      modal.classList.add("show");
+    }
+    function closeModal() { modal.classList.remove("show"); }
+    [searchInput, categoryFilter, accessFilter].forEach(control => control.addEventListener("input", renderRecords));
+    document.querySelectorAll(".category").forEach(button => button.addEventListener("click", () => {
+      categoryFilter.value = button.dataset.category;
+      document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+      renderRecords();
+      document.getElementById("archive").scrollIntoView({ behavior: "smooth" });
+    }));
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
+
+    document.getElementById("reviewForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const title = document.getElementById("entryTitle").value.trim();
+      const category = document.getElementById("entryCategory").value;
+      const access = document.getElementById("entryAccess").value;
+      const note = document.getElementById("entryNote").value.trim();
+      if (!title || !category || !access) return;
+      const item = document.createElement("div");
+      item.className = "review-item";
+      const strong = document.createElement("strong");
+      strong.textContent = title;
+      const small = document.createElement("small");
+      small.textContent = category + " · Suggested: " + access + " · Pending review";
+      item.append(strong, small);
+      if (note) {
+        const noteText = document.createElement("small");
+        noteText.textContent = "Note: " + note;
+        item.appendChild(noteText);
+      }
+      document.getElementById("reviewList").prepend(item);
+      event.target.reset();
+      showToast("Sample submitted to the demonstration review list.");
+    });
+
+    roleSelect.addEventListener("change", () => {
+      const roleNames = {
+        visitor: "Visitor view selected.",
+        community: "Community member view selected (simulation only).",
+        validator: "Community validator view selected (simulation only).",
+        admin: "Administrator view selected (simulation only)."
+      };
+      showToast(roleNames[roleSelect.value]);
+    });
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+    document.getElementById("menuBtn").addEventListener("click", () => document.getElementById("navLinks").classList.toggle("open"));
+    document.querySelectorAll("#navLinks a").forEach(link => link.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open")));
+
+    renderRecords();
+  </script>
+
+</body>
+</html>
